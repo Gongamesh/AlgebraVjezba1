@@ -1,27 +1,25 @@
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
 
-        int sum;
-        int digit;
-        int number;
-        int totalDigit;
+        ArrayList<Integer> digits = new ArrayList<Integer>();
         for (int i=0; i<10000; i++) {
-            sum = 0;
-            number = i;
-            totalDigit = 0;
+            int sum = 0;
+            int number = i;
             while (number > 0) {
-                totalDigit++;
+                digits.add(number%10);
                 number /= 10;
             }
-            number = i;
-            while (number > 0) {
-                digit = number % 10;
-                sum += Math.pow(digit, totalDigit);
-                number /= 10;
+
+            for (int digit : digits) {
+                sum += Math.pow(digit, digits.size());
             }
+
             if (sum == i) {
                 System.out.println(i);
             }
+            digits.clear();
         }
     }
 }
